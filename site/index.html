@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karviná 3D</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*
+VOICE: a quiet instrument panel over a living model of the city; the city does the talking.
+IDEA: the dispatcher's desk of a mining town at dusk: dark glass, condensed signage type, one lamp-green accent.
+PICTURE: the full-bleed 3D city itself, from first frame to last.
+COLOUR and TYPE: smoked glass #101518 at 80%, ink #eef2ee, accent lamp-green #8de0bf; Barlow Condensed for titles and numbers, Barlow for text.
+LAYOUT: clock and place top-left, compass top-right, settings drawer on the right (bottom sheet on phones), help card on demand.
+*/
+:root{color-scheme:dark;--glass:rgba(14,19,22,.80);--glass2:rgba(26,33,37,.92);--ink:#eef2ee;--mute:#a9b4b0;--acc:#8de0bf;--line:rgba(255,255,255,.10);--r:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0f12;color:var(--ink);font:15px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#app{position:fixed;inset:0}
+#c{display:block;width:100%;height:100%;outline:none;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.hud{position:fixed;z-index:5;pointer-events:none}
+.glass{background:var(--glass);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--line);border-radius:var(--r)}
+#clock{left:14px;top:14px;padding:10px 14px 11px;min-width:210px;pointer-events:auto}
+#clock .t{font:600 36px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+#clock .d{font:500 15px/1.2 "Barlow Condensed",sans-serif;color:var(--mute);margin-top:4px;white-space:nowrap}
+#clock .w{font-size:14px;margin-top:6px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+#clock .place{font:600 17px/1.2 "Barlow Condensed",sans-serif;color:var(--acc);margin-top:6px}
+#clock .alt{font-size:12px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+#compass{right:14px;top:14px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+#compass svg{width:54px;height:54px}
+#toolbar{right:14px;top:86px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+.tbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink);cursor:pointer;border:1px solid var(--line);background:var(--glass);font:600 15px/1 "Barlow Condensed",sans-serif}
+.tbtn:hover{border-color:rgba(141,224,191,.5)}
+.tbtn svg{width:22px;height:22px}
+#panel{position:fixed;z-index:6;right:70px;top:14px;bottom:14px;width:330px;overflow:auto;padding:14px 16px 18px;transform:translateX(calc(100% + 90px));transition:transform .28s ease;scrollbar-width:thin}
+#panel.open{transform:none}
+#panel h2{font:700 26px/1.05 "Barlow Condensed",sans-serif;margin:0 0 2px}
+#panel .sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+.sec{border-top:1px solid var(--line);padding:12px 0 4px}
+.sec h3{font:600 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0 0 10px;color:var(--acc)}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row label{flex:0 0 88px;color:var(--mute);font-size:14px}
+.row .val{flex:0 0 46px;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{flex:1;accent-color:var(--acc);height:28px}
+input[type=date],select{flex:1;background:#1b2327;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;min-height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#182025;color:var(--ink);border-radius:999px;padding:7px 12px;font:500 14px/1 Barlow,sans-serif;cursor:pointer;min-height:34px}
+.chip[aria-pressed=true]{background:var(--acc);color:#0c1512;border-color:var(--acc);font-weight:600}
+.chip:focus-visible,.tbtn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{border:1px solid var(--line);background:#1d272c;color:var(--ink);border-radius:10px;padding:9px 12px;font:600 14px/1 Barlow,sans-serif;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--acc);color:#0c1512;border-color:var(--acc)}
+.small{font-size:12.5px;color:var(--mute);line-height:1.45}
+.small a{color:var(--acc)}
+#help{position:fixed;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:86vh;overflow:auto;padding:18px 20px;display:none}
+#help.open{display:block}
+#help h2{font:700 28px/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
+#help table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+#help td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#help td:first-child{white-space:nowrap;color:var(--acc);font:600 14px "Barlow Condensed",sans-serif;width:38%}
+kbd{font:600 12px/1 "Barlow Condensed",sans-serif;border:1px solid rgba(255,255,255,.25);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--ink)}
+#speedo{left:50%;bottom:60px;transform:translateX(-50%);padding:5px 16px 6px;display:flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#speedo[hidden]{display:none}
+#speedo b{font-size:30px;font-weight:650;line-height:1.1;min-width:2.3ch;text-align:right}
+#speedo i{font-style:normal;color:var(--mute);font-size:13px}
+#speedo span{color:var(--mute);font-size:13.5px;margin-left:8px}
+#speedo span.warn{color:#ffb454}
+#hint{left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;font-size:13.5px;color:var(--mute);white-space:nowrap;transition:opacity .6s}
+#labels,#liveLabels{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.lv{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px/1 "Barlow Condensed",sans-serif;color:#fff;pointer-events:auto;cursor:pointer;will-change:transform;padding:3px 6px 3px 3px;border-radius:6px;background:rgba(14,18,22,.72);box-shadow:0 1px 4px rgba(0,0,0,.5);margin-top:-6px}
+.lv b{display:inline-block;min-width:16px;text-align:center;padding:2px 5px;border-radius:4px;background:#1e7a3c;color:#fff;font-size:14px}
+.lv.train b{background:#1f4f9c}.lv.late span{color:#ffb35c}.lv span{margin-left:1px}
+#liveBox{position:fixed;left:14px;bottom:14px;z-index:6;max-width:min(460px,calc(100vw - 28px));font:500 13px/1.3 "Barlow",sans-serif;color:#e9edf0}
+#liveChip{display:block;border:0;border-radius:10px;padding:8px 12px;background:rgba(18,22,26,.82);color:#cfd6db;font:600 13px/1.2 "Barlow",sans-serif;cursor:pointer;text-align:left;backdrop-filter:blur(8px)}
+#liveChip.on{color:#8be29b}
+#liveNote{margin-top:4px;color:#ffcf99;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#liveList{margin-top:6px;max-height:34vh;overflow:auto;border-radius:10px;background:rgba(18,22,26,.78);backdrop-filter:blur(8px)}
+#liveList:empty{display:none}
+.lrow{display:block;width:100%;border:0;background:none;color:#e9edf0;text-align:left;padding:5px 10px;font:500 13px/1.25 "Barlow",sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow:hover{background:rgba(255,255,255,.08)}.loff{color:#9fb0bb;border-top:1px solid rgba(255,255,255,.12)}.lrow b{display:inline-block;min-width:44px}.lrow i{font-style:normal;color:#9fb0bb}.lrow.late span{color:#ffb35c}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font:600 14px/1 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.5);will-change:transform;padding-bottom:6px}
+.lbl.big{font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#f4f1e8}
+.lbl.poi::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:6px;background:rgba(255,255,255,.7)}
+#loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,#1d3a33 0,#0b0f12 60%);transition:opacity .8s}
+#loader.done{opacity:0;pointer-events:none}
+#loader .box{width:min(460px,86vw)}
+#loader h1{font:700 clamp(46px,9vw,78px)/.95 "Barlow Condensed",sans-serif;margin:0;letter-spacing:.01em}
+#loader p{color:var(--mute);margin:10px 0 22px}
+#loader .bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#loader .step{font:500 15px "Barlow Condensed",sans-serif;color:var(--acc);margin-top:10px;min-height:20px}
+#loader .err{color:#ff9a8a;margin-top:10px;font-size:14px}
+#stats{left:14px;bottom:14px;padding:6px 10px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;display:none}
+@media (max-width:640px){
+  #clock{min-width:0;padding:8px 11px}
+  #clock .t{font-size:28px}
+  #panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:62vh;transform:translateY(calc(100% + 20px))}
+  #toolbar{top:82px;right:10px}
+  #compass{right:10px;width:56px;height:56px}
+  #hint{display:none}
+  #speedo{bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){#panel{transition:none}#loader{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" tabindex="0" aria-label="3D pohled na Karvinou"></canvas>
+  <div id="labels"></div>
+
+  <div id="clock" class="hud glass" aria-live="polite">
+    <div class="t" id="hTime">--:--</div>
+    <div class="d" id="hDate">&nbsp;</div>
+    <div class="w"><span id="hWeather">&nbsp;</span></div>
+    <div class="place" id="hPlace">Karviná</div>
+    <div class="alt" id="hAlt">&nbsp;</div>
+    <div class="alt" id="hLife">&nbsp;</div>
+  </div>
+
+  <button id="compass" class="hud glass" title="Otočit k severu" aria-label="Kompas, kliknutím se pohled otočí k severu">
+    <svg viewBox="-30 -30 60 60" aria-hidden="true"><g id="needle"><path d="M0-24 7 0H-7Z" fill="#e8584a"/><path d="M0 24 7 0H-7Z" fill="#d9dedb"/><text x="0" y="-12" fill="#fff" font-size="9" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">S</text></g><circle r="27" fill="none" stroke="rgba(255,255,255,.25)"/></svg>
+  </button>
+
+  <div id="toolbar" class="hud">
+    <button class="tbtn" id="bPanel" title="Nastavení (M)" aria-label="Otevřít nastavení" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="tbtn" id="bPlay" title="Zastavit / pustit čas (P)" aria-label="Zastavit nebo pustit čas"><svg viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <button class="tbtn" id="bHelp" title="Ovládání (H)" aria-label="Zobrazit ovládání">?</button>
+    <button class="tbtn" id="bSound" title="Zvuk sirén zapnout / vypnout" aria-label="Sirény vozidel záchranných složek" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+    <button class="tbtn" id="bModels" title="Prohlížeč modelů: všechna auta, lidé a zvířata na točně" aria-label="Otevřít prohlížeč modelů"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
+    <button class="tbtn" id="bReal" title="Skutečný pohled: fotorealistické 3D od Googlu" aria-label="Otevřít skutečný pohled" style="display:none" onclick="location.href='real.html'">◉</button>
+    <script>if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) document.getElementById('bReal').style.display = '';</script>
+  </div>
+
+  <aside id="panel" class="glass" aria-label="Nastavení">
+    <h2>Karviná</h2>
+    <div class="sub" id="pSub">Model města z otevřených dat</div>
+
+    <div class="sec"><h3>Pohled</h3>
+      <div class="chips" id="modes">
+        <button class="chip" data-mode="fly" aria-pressed="true">Let</button>
+        <button class="chip" data-mode="orbit" aria-pressed="false">Mapa</button>
+        <button class="chip" data-mode="walk" aria-pressed="false">Chůze</button>
+        <button class="chip" data-mode="car" aria-pressed="false">Jízda autem</button>
+        <button class="chip" data-mode="plane" aria-pressed="false">Letadlo</button>
+        <button class="chip" data-mode="train" aria-pressed="false">Vlak</button>
+        <button class="chip" data-mode="birds" aria-pressed="false">S ptáky</button>
+      </div>
+      <div class="row"><label for="goto">Přejít na</label><select id="goto"></select></div>
+    </div>
+
+    <div class="sec"><h3>Čas</h3>
+      <div class="row"><label for="tod">Denní doba</label><input type="range" id="tod" min="0" max="24" step="0.05"><span class="val" id="todV"></span></div>
+      <div class="row"><label for="date">Datum</label><input type="date" id="date"></div>
+      <div class="chips" id="speeds">
+        <button class="chip" data-speed="0">Pauza</button>
+        <button class="chip" data-speed="1">Skutečný čas</button>
+        <button class="chip" data-speed="60">1 min/s</button>
+        <button class="chip" data-speed="600">10 min/s</button>
+        <button class="chip" data-speed="3600">1 h/s</button>
+      </div>
+      <div class="row"><button class="btn primary" id="bNow">Teď v Karviné</button><span class="small" id="seasonTxt"></span></div>
+    </div>
+
+    <div class="sec"><h3>Počasí</h3>
+      <div class="chips" id="weathers"></div>
+      <div class="row"><label for="snow">Sníh</label><input type="range" id="snow" min="0" max="1" step="0.01"><span class="val" id="snowV">auto</span></div>
+      <div class="row"><button class="btn" id="bSnowAuto">Sníh automaticky</button></div>
+      <p class="small">Automatické počasí se odvozuje z obvyklého podnebí Karviné pro dané datum a hodinu; není to živá předpověď.</p>
+    </div>
+
+    <div class="sec"><h3>Život</h3>
+      <div class="row"><label for="cars">Doprava</label><input type="range" id="cars" min="0" max="1.5" step="0.05" value="1"><span class="val" id="carsV"></span></div>
+      <div class="row"><label for="peds">Lidé</label><input type="range" id="peds" min="0" max="1.5" step="0.05" value="1"><span class="val" id="pedsV"></span></div>
+      <div class="row"><label for="birds">Ptáci</label><input type="range" id="birds" min="0" max="1.5" step="0.05" value="1"><span class="val" id="birdsV"></span></div>
+      <div class="chips"><button class="chip" id="bTrains" aria-pressed="true">Vlaky</button><button class="chip" id="bStats" aria-pressed="false">FPS</button></div>
+    </div>
+
+    <div class="sec"><h3>Mapa</h3>
+      <div class="chips"><button class="chip" id="bCityLine" aria-pressed="true">Hranice města</button><button class="chip" id="bParts" aria-pressed="false">Městské části</button><button class="chip" id="bLabels" aria-pressed="true">Názvy míst</button><button class="chip" id="bVLabels" aria-pressed="false">Popisky autobusů a vlaků</button></div>
+    </div>
+
+    <div class="sec"><h3>Kvalita</h3>
+      <div class="chips" id="quality">
+        <button class="chip" data-q="low">Nízká</button>
+        <button class="chip" data-q="medium">Střední</button>
+        <button class="chip" data-q="high">Vysoká</button>
+      </div>
+      <p class="small">Nízká kvalita vypíná stíny a záři a prořeďuje vzdálené stromy. Hodí se pro starší notebooky a telefony.</p>
+    </div>
+
+    <div class="sec"><h3>O modelu</h3>
+      <p class="small" id="about"></p>
+      <p class="small">Mapová data © <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>, licence ODbL. Letecké snímky © <a href="https://geoportal.cuzk.cz">ČÚZK</a> (Ortofoto ČR), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, pokud jsou součástí. Hranice města a městských částí: registr RÚIAN © ČÚZK (CC BY 4.0); části obce v registru nemají vlastní plochy, jsou složené ze základních sídelních jednotek podle adres budov. Textury povrchů a skeny listů z <a href="https://ambientcg.com">ambientCG</a> (CC0), místy z <a href="https://polyhaven.com">Poly Haven</a> (CC0). Obrázky stromů ze <a href="https://github.com/StrandedKitty/streets-gl">Streets GL</a> (licence MIT); holé zimní stromy a koruny jsou generované. Povrchy fasád z ambientCG (CC0). Jízdní řády autobusů a vlaků: celostátní informační systém CIS JŘ, jako GTFS z <a href="https://github.com/tangero/jizdni-rady-czech-republic">jizdni-rady-czech-republic</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), přenesené na ulice a koleje modelu; autobusy a vlaky podle nich jezdí, jízdní řád platí do 12. prosince 2026 (ostatní dny jedou podle běžného týdne tohoto řádu). Fotografie fasád z <a href="https://commons.wikimedia.org/wiki/Category:Karvin%C3%A1">Wikimedia Commons</a>, srovnané, oříznuté a retušované, šířené pod licencí každého originálu: zámek Fryštát, fara a Masarykovo náměstí 3, autor Michal Klajban, hlavní nádraží, autor ŠJů (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); Masarykovo náměstí 4, autor Marcin Konsek, a Lottyhaus, autor Hons084 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); seznam s odkazy je v data/photos.json; barvy stěn a střech asi 80 dalších budov byly změřeny na fotografiích z Commons. Fasády většiny paneláků jsou výřezy ze čtyř fotografií z Commons: <a href="https://commons.wikimedia.org/wiki/File:Orlov%C3%A1,_Masarykova_t%C5%99%C3%ADda_03.jpg">Orlová, Masarykova třída 03</a>, <a href="https://commons.wikimedia.org/wiki/File:Orlov%C3%A1,_Masarykova_t%C5%99%C3%ADda_08.jpg">Orlová, Masarykova třída 08</a> a <a href="https://commons.wikimedia.org/wiki/File:Ludge%C5%99ovice_05-2025,_Hlu%C4%8D%C3%ADnsk%C3%A1,_panelov%C3%BD_d%C5%AFm.jpg">Ludgeřovice 05-2025, Hlučínská, panelový dům</a> (autor Tadeáš Bednarz) a <a href="https://commons.wikimedia.org/wiki/File:Karvin%C3%A1_11.jpg">Karviná 11</a> (autor RomanLindner), všechny <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; výřezy jsou srovnané, oříznuté na celá okenní pole a tři patra a retušované, šíří se pod stejnou licencí a jejich seznam je v tex/panel/index.json. Barevná schémata ostatních zateplených paneláků jsou odečtená z fotografií sídlišť v Orlové, Ludgeřovicích (Tadeáš Bednarz) a Karviné (RomanLindner), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; kostel Povýšení sv. Kříže a Šikmý kostel jsou postavené ručně podle obrysu z katastru, modelu povrchu ČÚZK a fotografií z Commons (jen jako předloha). Půdorysy budov: katastr ČÚZK (INSPIRE Buildings) a OSM; výšky a tvary střech jsou rekonstruované z modelu povrchu ČÚZK DMP OK a terénu DMR 5G. Barvy a materiály fasád vycházejí z veřejných fotografií Karviné na Wikimedia Commons; rozložení oken, stromy v lesích a pouliční lampy jsou generované.</p>
+    </div>
+  </aside>
+
+  <div id="help" class="glass" role="dialog" aria-modal="false" aria-labelledby="helpT">
+    <h2 id="helpT">Jak se pohybovat</h2>
+    <table>
+      <tr><td>Let</td><td>Tažením myší se rozhlížíte. <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> nebo šipky: let, <kbd>E</kbd>/<kbd>mezerník</kbd> nahoru, <kbd>Q</kbd> dolů, s klávesou <kbd>Shift</kbd> rychleji. Kolečko myši posouvá dopředu a dozadu. Tažení pravým tlačítkem posouvá do stran. Dvojklik doletí na dané místo.</td></tr>
+      <tr><td>Mapa</td><td>Tažením posouváte, pravým tlačítkem (nebo <kbd>Ctrl</kbd>+tažení) otáčíte a naklápíte, kolečkem přibližujete ke kurzoru. Na dotykové obrazovce: jeden prst posouvá, dva prsty přibližují, otáčejí a naklápějí.</td></tr>
+      <tr><td>Chůze</td><td>Jdete ulicí jako postava viděná zezadu. <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: chůze, <kbd>Shift</kbd>: běh, tažením se rozhlížíte, kolečkem měníte odstup kamery (úplně dovnitř = pohled z očí). Budovami se projít nedá, auta vám dávají přednost.</td></tr>
+      <tr><td>Jízda / sledování</td><td>Kamera sleduje auto, vlak nebo hejno. Tažením se kolem něj rozhlížíte, kolečkem měníte vzdálenost. Dalším výběrem téhož režimu přeskočíte na jiné.</td></tr>
+      <tr><td>Řízení auta</td><td>Režim Jízda autem vybere auto poblíž centra. Převezmete ho klávesami <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> nebo šipkami: <kbd>W</kbd> plyn, <kbd>S</kbd> brzda a zpátečka, <kbd>A</kbd><kbd>D</kbd> volant, <kbd>mezerník</kbd> ruční brzda (auto jde do smyku). Auto se naklání podle terénu: do kopce ztrácí rychlost, z kopce ji nabírá a puštěné ve svahu se samo rozjede (drží ho ruční brzda). Do domů, stromů, jedoucích i zaparkovaných aut se dá narazit; značky, semafory a popelnice jdou porazit; chodci před autem uskakují. Klávesou <kbd>R</kbd> se auto vrátí na nejbližší ulici a jede zase samo.</td></tr>
+      <tr><td>Letadlo</td><td>Malé letadlo začíná ve vzduchu nad centrem. <kbd>S</kbd> nebo <kbd>↓</kbd>: přitáhnout (nahoru), <kbd>W</kbd> nebo <kbd>↑</kbd>: potlačit (dolů), <kbd>A</kbd><kbd>D</kbd> nebo <kbd>←</kbd><kbd>→</kbd>: náklon a zatáčení, <kbd>E</kbd> a <kbd>Q</kbd>: víc a míň plynu, <kbd>mezerník</kbd>: brzdy na zemi, <kbd>R</kbd>: nový start. Pod asi 85 km/h letadlo přestává nést. Přistát jde na každé volné ploše, pomalu a rovně; do domů se dá narazit.</td></tr>
+      <tr><td>Autobusy a vlaky</td><td>Jezdí podle skutečného jízdního řádu pro zobrazený den a čas: autobus odjíždí ze zastávek v minutu z jízdního řádu, vlaky projíždějí přesně. Tlačítko vlevo dole vypíše spoje v okolí s jejich příští zastávkou; kliknutím na spoj (nebo na jeho popisek) se s ním svezete. Popisky nad vozidly se zapínají v nastavení v části Mapa.</td></tr>
+      <tr><td>Zkratky</td><td><kbd>1</kbd>–<kbd>6</kbd> režimy pohledu, <kbd>P</kbd> pauza, <kbd>[</kbd> <kbd>]</kbd> pomalejší nebo rychlejší čas, <kbd>N</kbd> teď, <kbd>M</kbd> nastavení, <kbd>H</kbd> tato nápověda.</td></tr>
+    </table>
+    <p class="small">Vše, co vidíte, vychází z otevřených dat: asi dvanáct tisíc budov, každá ulice, cesta, trať, rybník a park. Auta, lidé, ptáci a vlaky se pohybují po skutečné síti ulic a kolejí. Slunce a Měsíc jsou tam, kde nad Karvinou ve zvolený den a hodinu opravdu stojí.</p>
+    <div class="row"><button class="btn primary" id="bHelpClose">Začít prohlídku</button></div>
+  </div>
+
+  <div id="liveLabels"></div>
+  <div id="liveBox" style="display:none"><button id="liveChip" title="Živé polohy autobusů a vlaků z veřejné mapy vozidel ODIS">Živá doprava</button><div id="liveNote"></div><div id="liveList"></div></div>
+  <div id="speedo" class="hud glass" hidden aria-live="off"><b id="spV">0</b><i>km/h</i><span id="spX"></span></div>
+  <div id="hint" class="hud glass">Tažením se rozhlížíte · WASD let · Shift rychleji · H nápověda</div>
+  <div id="stats" class="hud glass"></div>
+
+  <div id="loader"><div class="box">
+    <h1>Karviná</h1>
+    <p>Stavím město z otevřených mapových dat, ulici po ulici, dům po domu.</p>
+    <div class="bar"><i id="ldBar"></i></div>
+    <div class="step" id="ldStep">Načítám mapová data</div>
+    <div class="err" id="ldErr"></div>
+  </div></div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

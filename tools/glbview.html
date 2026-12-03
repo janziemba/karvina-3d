@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><script type="importmap">{"imports":{"three":"../site/js/vendor/three.module.min.js"}}</script><style>body{margin:0}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9ab0c8);
+const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 500);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x556066, 2.2)); const sun = new THREE.DirectionalLight(0xffffff, 2.5); sun.position.set(-8, 14, 10); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x8a8e90 })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const names = new URLSearchParams(location.search).get('m').split(','); const L = new GLTFLoader(); window.__n = 0;
+names.forEach((n, i) => L.load('../site/models/' + n + '.glb', (g) => { const o = g.scene; o.rotation.x = -Math.PI / 2; const h = new THREE.Group(); h.add(o); h.position.x = (i - (names.length - 1) / 2) * (n.startsWith('v_') ? 3.2 : 1.2); h.rotation.y = 0.6; scene.add(h); window.__n++; }));
+const big = names[0].startsWith('v_'); cam.position.set(0, big ? 5 : 1.8, big ? 17 : 6.5); cam.lookAt(0, big ? 0.6 : 0.9, 0);
+(function loop() { r.render(scene, cam); requestAnimationFrame(loop); })();
+</script></body></html>

@@ -1,0 +1,308 @@
+{
+ "photos": [
+  {
+   "id": "zamek",
+   "at": [
+    -24,
+    74
+   ],
+   "cam": [
+    -25,
+    45
+   ],
+   "asp": 2.705,
+   "full": false,
+   "strip": 0.2,
+   "eaveV": 0,
+   "size": [
+    800,
+    562
+   ],
+   "title": "Karviná, Fryštát, zámek (1).JPG",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karviná,_Fryštát,_zámek_(1).JPG"
+  },
+  {
+   "id": "fara",
+   "at": [
+    -134,
+    59
+   ],
+   "cam": [
+    -102,
+    45
+   ],
+   "asp": 2.9,
+   "full": true,
+   "eaveV": 0,
+   "size": [
+    800,
+    600
+   ],
+   "title": "Karviná, Fryštát, fara (1).JPG",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karviná,_Fryštát,_fara_(1).JPG"
+  },
+  {
+   "id": "nam3",
+   "cam": [
+    -29,
+    31
+   ],
+   "asp": 1.605,
+   "full": true,
+   "eaveV": 0,
+   "size": [
+    800,
+    600
+   ],
+   "title": "Karviná, Masarykovo náměstí 3 (1).JPG",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karviná,_Masarykovo_náměstí_3_(1).JPG"
+  },
+  {
+   "id": "nadrazi",
+   "at": [
+    -1019,
+    -192
+   ],
+   "cam": [
+    -940,
+    -175
+   ],
+   "c": [
+    -1019,
+    -172
+   ],
+   "only": true,
+   "asp": 3.013,
+   "full": false,
+   "eaveV": 0.065,
+   "size": [
+    800,
+    573
+   ],
+   "title": "Karviná hlavní nádraží, přes autobusové nádraží.jpg",
+   "author": "ŠJů",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karviná_hlavní_nádraží,_přes_autobusové_nádraží.jpg"
+  },
+  {
+   "id": "nam4",
+   "at": [
+    -49,
+    7
+   ],
+   "cam": [
+    -23,
+    23
+   ],
+   "asp": 1.14,
+   "full": true,
+   "eaveV": 0.235,
+   "size": [
+    800,
+    945
+   ],
+   "title": "2012 Karwina, Frysztat, Masarykovo náměstí 4, Kamienica.jpg",
+   "author": "Marcin Konsek",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2012_Karwina,_Frysztat,_Masarykovo_náměstí_4,_Kamienica.jpg"
+  },
+  {
+   "id": "lotty",
+   "at": [
+    23,
+    39
+   ],
+   "cam": [
+    -30,
+    24
+   ],
+   "asp": 3.664,
+   "full": true,
+   "eaveV": 0,
+   "size": [
+    800,
+    537
+   ],
+   "title": "2013 Karwina, Frysztat, Lottyhaus.jpg",
+   "author": "Hons084",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2013_Karwina,_Frysztat,_Lottyhaus.jpg"
+  },
+  {
+   "id": "radnice",
+   "at": [
+    65,
+    35
+   ],
+   "cam": [
+    80,
+    34
+   ],
+   "c": [
+    70,
+    30.5
+   ],
+   "asp": 0.876,
+   "full": false,
+   "strip": 0.47,
+   "align": "left",
+   "eaveV": 0,
+   "size": [
+    800,
+    600
+   ],
+   "title": "Karviná, Fryštát, radnice (3).JPG",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karviná,_Fryštát,_radnice_(3).JPG"
+  }
+ ],
+ "reference": [
+  {
+   "use": "Façades of blocks of flats: the tiles in tex/panel/ are cut from these photographs (straightened, cropped to whole window bays and three floors, retouched) and are shared under the same licence.",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "files": [
+    {
+     "title": "Orlová, Masarykova třída 08.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg"
+    },
+    {
+     "title": "Karviná 11.jpg",
+     "author": "RomanLindner",
+     "url": "https://commons.wikimedia.org/wiki/File:Karviná_11.jpg"
+    },
+    {
+     "title": "Ludgeřovice 05-2025, Hlučínská, panelový dům.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Ludgeřovice_05-2025,_Hlučínská,_panelový_dům.jpg"
+    },
+    {
+     "title": "Orlová, Masarykova třída 03.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_03.jpg"
+    }
+   ]
+  },
+  {
+   "use": "Colours of the blocks of flats: the pairs of wall colours were read off these photographs; no part of any picture is in the model.",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "files": [
+    {
+     "title": "Orlová, Masarykova třída 03.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_03.jpg"
+    },
+    {
+     "title": "Orlová, Masarykova třída 05.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_05.jpg"
+    },
+    {
+     "title": "Orlová, Masarykova třída 06.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_06.jpg"
+    },
+    {
+     "title": "Orlová, Masarykova třída 08.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg"
+    },
+    {
+     "title": "Orlová, pohled na Masarykovu třídu (3).jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_pohled_na_Masarykovu_třídu_(3).jpg"
+    },
+    {
+     "title": "Orlová, Přespolní (22).jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Přespolní_(22).jpg"
+    },
+    {
+     "title": "Orlová, Masarykova třída 12.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_12.jpg"
+    },
+    {
+     "title": "Orlová II. etapa 2021 (1).jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová_II._etapa_2021_(1).jpg"
+    },
+    {
+     "title": "Orlová II. etapa 2021 (2).jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová_II._etapa_2021_(2).jpg"
+    },
+    {
+     "title": "Orlová IV. etapa 2021 (2).jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová_IV._etapa_2021_(2).jpg"
+    },
+    {
+     "title": "Orlová IV. etapa 2021 (3).jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová_IV._etapa_2021_(3).jpg"
+    },
+    {
+     "title": "Orlová IV. etapa 2021 (5).jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Orlová_IV._etapa_2021_(5).jpg"
+    },
+    {
+     "title": "Ludgeřovice, Hlučínská bytovka.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Ludgeřovice,_Hlučínská_bytovka.jpg"
+    },
+    {
+     "title": "Ludgeřovice 05-2025, Hlučínská, panelový dům.jpg",
+     "author": "Tadeáš Bednarz",
+     "url": "https://commons.wikimedia.org/wiki/File:Ludgeřovice_05-2025,_Hlučínská,_panelový_dům.jpg"
+    },
+    {
+     "title": "Karviná 001.jpg",
+     "author": "RomanLindner",
+     "url": "https://commons.wikimedia.org/wiki/File:Karviná_001.jpg"
+    },
+    {
+     "title": "Karviná 10.jpg",
+     "author": "RomanLindner",
+     "url": "https://commons.wikimedia.org/wiki/File:Karviná_10.jpg"
+    },
+    {
+     "title": "Karviná 11.jpg",
+     "author": "RomanLindner",
+     "url": "https://commons.wikimedia.org/wiki/File:Karviná_11.jpg"
+    }
+   ]
+  },
+  {
+   "use": "Shapes and colours of the two churches built by hand (js/landmarks.js): looked at, not copied.",
+   "source": "Wikimedia Commons",
+   "files": [
+    {
+     "title": "Karviná, kostel Povýšení svatého Kříže (01–10).JPG",
+     "author": "Michal Klajban",
+     "licence": "CC BY-SA 3.0"
+    },
+    {
+     "title": "Karviná - Masarykovo náměstí - View SW on Kostel Povýšení svatého Kříže.jpg",
+     "author": "Txllxt TxllxT",
+     "licence": "CC BY-SA 4.0"
+    },
+    {
+     "title": "Category: Kostel svatého Petra z Alkantary (Karviná)",
+     "author": "various",
+     "licence": "see each file"
+    }
+   ]
+  }
+ ]
+}

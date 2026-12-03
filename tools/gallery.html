@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><style>html,body{margin:0;background:#9ab;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"../site/js/vendor/three.module.min.js","three/addons/":"../site/js/vendor/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { vehicleCatalogue, vehicleMaterial, pickPaint } from '../site/js/vehicles.js';
+import { PEOPLE, personGeometry, peopleMaterial, buildDog, PAL } from '../site/js/people.js';
+const U = { uTime: { value: 0 }, uRain: { value: 0 }, uSnow: { value: 0 }, uNight: { value: 0 }, uLampOn: { value: 0 }, uWet: { value: 0 } };
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(1); document.body.appendChild(r.domElement);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9fb4c8);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 500);
+scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x6a6458, 1.5)); const sun = new THREE.DirectionalLight(0xfff2dd, 3); sun.position.set(8, 14, 10); sun.castShadow = true; sun.shadow.camera.left = -40; sun.shadow.camera.right = 40; sun.shadow.camera.top = 40; sun.shadow.camera.bottom = -40; sun.shadow.mapSize.set(4096, 4096); scene.add(sun);
+const pm = new THREE.PMREMGenerator(r); const envS = new THREE.Scene(); envS.background = new THREE.Color(0xb8c8dc); scene.environment = pm.fromScene(envS).texture; scene.environmentIntensity = 0.8;
+const g = new THREE.Mesh(new THREE.PlaneGeometry(300, 300).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x6f716f, roughness: 0.95 })); g.receiveShadow = true; scene.add(g);
+const cat = vehicleCatalogue(), vmat = vehicleMaterial(U); const errs = [];
+window.__info = { tris: {} };
+const q = new URLSearchParams(location.search); const lod = +(q.get('lod') || 0);
+cat.forEach((c, i) => {
+  try {
+    const geo = c.geo(lod); const im = new THREE.InstancedMesh(geo, vmat, 1); const m4 = new THREE.Matrix4();
+    const col = i % 6, row = Math.floor(i / 6); m4.makeRotationY(-0.6).setPosition(col * 4.2 - 10.5, 0, row * -7.5 + 8); im.setMatrixAt(0, m4);
+    im.setColorAt(0, new THREE.Color(c.colors ? c.colors[0] : pickPaint((i * 0.37 + 0.11) % 1)));
+    geo.setAttribute('iV', new THREE.InstancedBufferAttribute(new Float32Array(2), 2)); im.castShadow = true; im.receiveShadow = true; scene.add(im);
+    window.__info.tris[c.id] = geo.index.count / 3;
+  } catch (e) { errs.push(c.id + ': ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+});
+const pmat = peopleMaterial(U);
+const mk = (geo, x, z, o) => { const im = new THREE.InstancedMesh(geo, pmat, 1); const m4 = new THREE.Matrix4(); m4.makeRotationY(o.yaw ?? 0.5); m4.scale(new THREE.Vector3(o.s, o.s, o.s)); m4.setPosition(x, o.y || 0, z); im.setMatrixAt(0, m4);
+  const A = (n, v) => geo.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(v), v.length));
+  A('iA', [o.ph, o.mode, o.fl, 1]); const C = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
+  A('iC1', C(o.top)); A('iC2', C(o.bot)); A('iC3', C(o.hair)); A('iC4', C(o.acc)); A('iM', [o.skin, 0.2, 0, 0]); im.castShadow = true; scene.add(im); };
+PEOPLE.forEach((t, i) => { try { const geo = personGeometry(t, q.get('plod') ? 1 : 0); window.__info.tris[t.id] = geo.index.count / 3;
+  const winter = q.get('winter') ? 15 : 0, rain = q.get('rain') ? 16 : 0;
+  mk(geo, i * 1.25 - 13, 14, { s: t.scale, ph: 0.9 + i, mode: t.mode || 0, fl: (winter || (i % 3 ? 3 : 0)) + rain + (winter ? 0 : (i % 6) * 32), top: (winter ? PAL.winterTop : PAL.summerTop)[i % 14], bot: PAL.bottom[i % 10], hair: t.old ? PAL.grey[i % 4] : PAL.hair[i % 8], acc: PAL.acc[i % 10], skin: (i * 0.37) % 1 * 0.5, y: t.yOff || 0, yaw: 0.5 + (t.yawOff || 0) });
+} catch (e) { errs.push(t.id + ': ' + e.message + ' ' + (e.stack || '').split('\n')[1]); } });
+try { [0.8, 1.0, 1.25].forEach((s, i) => mk(buildDog(s).geometry(), 15 + i * 1.2, 14, { s: 1, ph: 1 + i, mode: 9, fl: 0, top: PAL.dog[i * 2 + 1], bot: '#000', hair: '#000', acc: '#a22', skin: 0 })); } catch (e) { errs.push('dog: ' + e.message); }
+if (q.get('rain')) U.uRain.value = 1;
+window.__errs = errs;
+const views = { all: [[0, 16, 44], [0, 0, -4]], cars: [[-12, 5, 22], [-4, 0.5, 4]], cars2: [[10, 4.5, 20], [6, 0.5, 2]], close: [[-12.5, 1.6, 15.5], [-8.5, 0.6, 8]], big: [[4, 6, -8], [0, 1, -24]], people: [[-7, 1.7, 21.5], [-7, 0.9, 14]], people2: [[6.5, 1.7, 21.5], [6.5, 0.9, 14]], dogs: [[16.2, 1.0, 17.5], [16.2, 0.4, 14]], face: [[-11.2, 1.62, 15.6], [-11.9, 1.45, 14]], face2: [[-8.4, 1.55, 15.9], [-8.2, 1.3, 14]], mid: [[-9, 1.5, 18.2], [-9, 0.95, 14]], mid2: [[-2, 1.5, 18.2], [-2, 0.95, 14]], mid3: [[5, 1.5, 18.2], [5, 0.95, 14]], moto: [[-9, 1.6, -22], [-6.5, 0.7, -29.5]] };
+const v = views[q.get('v') || 'all']; cam.position.set(...v[0]); cam.lookAt(...v[1]);
+let t = 0; (function loop() { t += 0.016; U.uTime.value = t; r.render(scene, cam); requestAnimationFrame(loop); })();
+</script></body></html>

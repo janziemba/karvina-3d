@@ -1,0 +1,71 @@
+{
+ "note": "Façades of blocks of flats cut from photographs (straightened, cropped to whole bays and floors, repeated along the walls). Shared under the licence of each original.",
+ "tiles": [
+  {
+   "name": "yellow",
+   "file": "p0.webp",
+   "width": 7.3,
+   "floors": 3,
+   "wall": "#b0a981",
+   "source": "Orlová, Masarykova třída 08.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg"
+  },
+  {
+   "name": "green",
+   "file": "p1.webp",
+   "width": 7.2,
+   "floors": 3,
+   "wall": "#afb492",
+   "source": "Orlová, Masarykova třída 08.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg"
+  },
+  {
+   "name": "pink",
+   "file": "p2.webp",
+   "width": 9.0,
+   "floors": 3,
+   "wall": "#bcaeab",
+   "source": "Orlová, Masarykova třída 08.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg"
+  },
+  {
+   "name": "sand",
+   "file": "p3.webp",
+   "width": 9.5,
+   "floors": 3,
+   "wall": "#d0b48d",
+   "source": "Karviná 11.jpg",
+   "author": "RomanLindner",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Karviná_11.jpg"
+  },
+  {
+   "name": "mint",
+   "file": "p4.webp",
+   "width": 8.1,
+   "floors": 3,
+   "wall": "#a4b8a3",
+   "source": "Ludgeřovice 05-2025, Hlučínská, panelový dům.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ludgeřovice_05-2025,_Hlučínská,_panelový_dům.jpg"
+  },
+  {
+   "name": "orange",
+   "file": "p5.webp",
+   "width": 16.2,
+   "floors": 3,
+   "wall": "#c9976f",
+   "source": "Orlová, Masarykova třída 03.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_03.jpg"
+  }
+ ]
+}

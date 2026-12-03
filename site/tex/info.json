@@ -1,0 +1,74 @@
+{
+ "plaster": {
+  "asset": "PaintedPlaster017",
+  "size_m": 2.0,
+  "source": "https://ambientcg.com/a/PaintedPlaster017",
+  "license": "CC0 1.0"
+ },
+ "brick": {
+  "asset": "Bricks005",
+  "size_m": 2.0,
+  "source": "https://ambientcg.com/a/Bricks005",
+  "license": "CC0 1.0"
+ },
+ "roof": {
+  "asset": "RoofingTiles012A",
+  "size_m": 2.6,
+  "source": "https://ambientcg.com/a/RoofingTiles012A",
+  "license": "CC0 1.0"
+ },
+ "flatroof": {
+  "asset": "Ground002",
+  "size_m": 2.0,
+  "source": "https://ambientcg.com/a/Ground002",
+  "license": "CC0 1.0"
+ },
+ "metal": {
+  "asset": "CorrugatedSteel007A",
+  "size_m": 2.4,
+  "source": "https://ambientcg.com/a/CorrugatedSteel007A",
+  "license": "CC0 1.0"
+ },
+ "asphalt": {
+  "asset": "Road012A",
+  "size_m": 3.0,
+  "source": "https://ambientcg.com/a/Road012A",
+  "license": "CC0 1.0"
+ },
+ "paving": {
+  "asset": "PavingStones006",
+  "size_m": 0.8,
+  "source": "https://ambientcg.com/a/PavingStones006",
+  "license": "CC0 1.0"
+ },
+ "cobble": {
+  "asset": "PavingStones009",
+  "size_m": 0.8,
+  "source": "https://ambientcg.com/a/PavingStones009",
+  "license": "CC0 1.0"
+ },
+ "grass": {
+  "asset": "Grass001",
+  "size_m": 2.0,
+  "source": "https://ambientcg.com/a/Grass001",
+  "license": "CC0 1.0"
+ },
+ "forest": {
+  "asset": "Ground003",
+  "size_m": 2.0,
+  "source": "https://ambientcg.com/a/Ground003",
+  "license": "CC0 1.0"
+ },
+ "gravel": {
+  "asset": "Ground022",
+  "size_m": 1.5,
+  "source": "https://ambientcg.com/a/Ground022",
+  "license": "CC0 1.0"
+ },
+ "concrete": {
+  "asset": "Concrete015",
+  "size_m": 3.0,
+  "source": "https://ambientcg.com/a/Concrete015",
+  "license": "CC0 1.0"
+ }
+}

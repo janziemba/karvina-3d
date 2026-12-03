@@ -1,0 +1,114 @@
+[
+ {
+  "key": "smooth",
+  "asset": "PaintedPlaster017",
+  "size_m": 2.0,
+  "source": "https://ambientcg.com/a/PaintedPlaster017",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "flaking",
+  "asset": "PaintedPlaster015",
+  "size_m": 2.4,
+  "source": "https://ambientcg.com/a/PaintedPlaster015",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "ruined",
+  "asset": "PaintedPlaster006",
+  "size_m": 2.6,
+  "source": "https://ambientcg.com/a/PaintedPlaster006",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "render",
+  "asset": "Plaster001",
+  "size_m": 1.8,
+  "source": "https://ambientcg.com/a/Plaster001",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "coarse",
+  "asset": "Plaster003",
+  "size_m": 1.8,
+  "source": "https://ambientcg.com/a/Plaster003",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "aggregate",
+  "asset": "Concrete011",
+  "size_m": 1.4,
+  "source": "https://ambientcg.com/a/Concrete011",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "panels",
+  "asset": "Concrete007",
+  "size_m": 2.8,
+  "source": "https://ambientcg.com/a/Concrete007",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "concrete",
+  "asset": "Concrete034",
+  "size_m": 2.4,
+  "source": "https://ambientcg.com/a/Concrete034",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "brick",
+  "asset": "Bricks025",
+  "size_m": 1.2,
+  "source": "https://ambientcg.com/a/Bricks025",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "klinker",
+  "asset": "Bricks023",
+  "size_m": 0.75,
+  "source": "https://ambientcg.com/a/Bricks023",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "oldbrick",
+  "asset": "Bricks012",
+  "size_m": 1.2,
+  "source": "https://ambientcg.com/a/Bricks012",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "palebrick",
+  "asset": "Bricks019",
+  "size_m": 1.2,
+  "source": "https://ambientcg.com/a/Bricks019",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "paintedbrick",
+  "asset": "PaintedBricks004",
+  "size_m": 1.5,
+  "source": "https://ambientcg.com/a/PaintedBricks004",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "boards",
+  "asset": "WoodSiding003",
+  "size_m": 1.8,
+  "source": "https://ambientcg.com/a/WoodSiding003",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "sheet",
+  "asset": "CorrugatedSteel005",
+  "size_m": 2.0,
+  "source": "https://ambientcg.com/a/CorrugatedSteel005",
+  "license": "CC0 1.0"
+ },
+ {
+  "key": "tiles",
+  "asset": "Tiles009",
+  "size_m": 1.2,
+  "source": "https://ambientcg.com/a/Tiles009",
+  "license": "CC0 1.0"
+ }
+]

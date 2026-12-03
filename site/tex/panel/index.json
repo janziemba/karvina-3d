@@ -1,0 +1,171 @@
+{
+ "note": "Façades of blocks of flats cut from photographs (straightened, cropped to whole bays and three floors, repeated along the walls; alpha 255 is wall, 100 is glazing). width: metres across the tile. bays: where a row may be cut (fractions of the tile). plain: from, to and number of bays of the part that is only windows. stair: from, to of a stair bay, stairWall: rows of it (from the top) that are bare wall. Shared under the licence of each original.",
+ "tiles": [
+  {
+   "name": "yellow",
+   "file": "p0.webp",
+   "width": 7.3,
+   "floors": 3,
+   "wall": "#b5ad83",
+   "source": "Orlová, Masarykova třída 08.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg",
+   "plain": [
+    0,
+    1,
+    3
+   ],
+   "bays": [
+    0.3333,
+    0.6667
+   ],
+   "stair": [
+    0,
+    0
+   ],
+   "plainOnly": 0,
+   "cells": 3,
+   "balconies": 1
+  },
+  {
+   "name": "green",
+   "file": "p1.webp",
+   "width": 7.2,
+   "floors": 3,
+   "wall": "#a7ac88",
+   "source": "Orlová, Masarykova třída 08.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg",
+   "plain": [
+    0,
+    1,
+    3
+   ],
+   "bays": [
+    0.3333,
+    0.6667
+   ],
+   "stair": [
+    0,
+    0
+   ],
+   "plainOnly": 0,
+   "cells": 3,
+   "balconies": 1
+  },
+  {
+   "name": "pink",
+   "file": "p2.webp",
+   "width": 9.0,
+   "floors": 3,
+   "wall": "#b8aaa5",
+   "source": "Orlová, Masarykova třída 08.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_08.jpg",
+   "plain": [
+    0.41,
+    1,
+    2
+   ],
+   "bays": [
+    0.41,
+    0.705
+   ],
+   "stair": [
+    0,
+    0.365
+   ],
+   "stairWall": [
+    0.3933,
+    0.5433
+   ],
+   "plainOnly": 1,
+   "cells": 3,
+   "balconies": 1
+  },
+  {
+   "name": "sand",
+   "file": "p3.webp",
+   "width": 8.76,
+   "floors": 3,
+   "wall": "#ceb085",
+   "source": "Karviná 11.jpg",
+   "author": "RomanLindner",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Karviná_11.jpg",
+   "plain": [
+    0,
+    0.2114,
+    1
+   ],
+   "bays": [
+    0.2114,
+    0.3848
+   ],
+   "stair": [
+    0,
+    0
+   ],
+   "plainOnly": 0,
+   "cells": 4,
+   "balconies": 0
+  },
+  {
+   "name": "mint",
+   "file": "p4.webp",
+   "width": 8.1,
+   "floors": 3,
+   "wall": "#a2b6a1",
+   "source": "Ludgeřovice 05-2025, Hlučínská, panelový dům.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ludgeřovice_05-2025,_Hlučínská,_panelový_dům.jpg",
+   "plain": [
+    0,
+    1,
+    3
+   ],
+   "bays": [
+    0.3333,
+    0.6667
+   ],
+   "stair": [
+    0,
+    0
+   ],
+   "plainOnly": 0,
+   "cells": 3,
+   "balconies": 1
+  },
+  {
+   "name": "orange",
+   "file": "p5.webp",
+   "width": 16.2,
+   "floors": 3,
+   "wall": "#dcaf7f",
+   "source": "Orlová, Masarykova třída 03.jpg",
+   "author": "Tadeáš Bednarz",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Orlová,_Masarykova_třída_03.jpg",
+   "plain": [
+    0.675,
+    1,
+    1
+   ],
+   "bays": [
+    0.3333,
+    0.675
+   ],
+   "stair": [
+    0,
+    0
+   ],
+   "plainOnly": 0,
+   "cells": 3,
+   "balconies": 0
+  }
+ ]
+}

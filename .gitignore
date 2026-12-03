@@ -1,0 +1,11 @@
+# klíč ke Google Maps (viz site/config.example.js) – nikdy do repozitáře
+site/config.js
+config.js
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# balíčky s aktualizacemi místní kopie
+hd-update-*.tar
+*.tgz
+*.bin
